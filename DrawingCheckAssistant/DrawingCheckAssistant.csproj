@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{D4C7C327-3D63-4CB5-A437-58B02F729414}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <RootNamespace>DrawingCheckAssistant</RootNamespace>
+    <AssemblyName>DrawingCheckAssistant</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <WarningLevel>4</WarningLevel>
+    <PlatformTarget>x64</PlatformTarget>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <WarningLevel>4</WarningLevel>
+    <PlatformTarget>x64</PlatformTarget>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="AddIn\DrawingCheckAddIn.cs" />
+    <Compile Include="Checks\CheckEngine.cs" />
+    <Compile Include="Checks\CheckIds.cs" />
+    <Compile Include="Checks\CheckResult.cs" />
+    <Compile Include="Checks\Severity.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Rules\MaterialRule.cs" />
+    <Compile Include="Rules\RuleConfiguration.cs" />
+    <Compile Include="Rules\RuleConfigLoader.cs" />
+    <Compile Include="SolidWorks\ComDispatch.cs" />
+    <Compile Include="SolidWorks\CustomPropertyReader.cs" />
+    <Compile Include="SolidWorks\DrawingContext.cs" />
+    <Compile Include="SolidWorks\DrawingContextFactory.cs" />
+    <Compile Include="SolidWorks\SolidWorksExportService.cs" />
+    <Compile Include="Ui\CheckResultsForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Rules\drawing-check-rules.sample.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <Target Name="AfterBuild">
+    <Copy SourceFiles="$(ProjectDir)Rules\drawing-check-rules.sample.json" DestinationFiles="$(OutputPath)drawing-check-rules.sample.json" SkipUnchangedFiles="true" />
+  </Target>
+</Project>
