@@ -15,7 +15,7 @@ namespace DrawingCheckAssistant.AddIn
     [ProgId("DrawingCheckAssistant.AddIn")]
     public sealed class DrawingCheckAddIn : ISwAddin
     {
-        private const string AddInTitle = "图纸发布检查助手";
+        private const string AddInTitle = CheckResultsForm.ApplicationTitle;
         private const int MainCommandId = 1;
         private dynamic _swApp;
         private int _addinCookie;

@@ -10,6 +10,8 @@ namespace DrawingCheckAssistant.Ui
 {
     public sealed class CheckResultsForm : Form
     {
+        public const string ApplicationTitle = "图纸发布检查助手 V1.0";
+
         private static readonly Color PageBackground = Color.FromArgb(245, 247, 250);
         private static readonly Color SidebarBackground = Color.FromArgb(249, 250, 251);
         private static readonly Color BorderColor = Color.FromArgb(226, 232, 240);
@@ -104,7 +106,7 @@ namespace DrawingCheckAssistant.Ui
             _filterButtons = new Dictionary<string, Button>(StringComparer.OrdinalIgnoreCase);
             _statValues = new Dictionary<string, Label>(StringComparer.OrdinalIgnoreCase);
 
-            Text = "图纸发布检查助手";
+            Text = ApplicationTitle;
             Width = 1180;
             Height = 760;
             MinimumSize = new Size(980, 640);
@@ -190,7 +192,7 @@ namespace DrawingCheckAssistant.Ui
             var title = new Label
             {
                 AutoSize = true,
-                Text = "图纸发布检查助手",
+                Text = ApplicationTitle,
                 Font = new Font("Microsoft YaHei UI", 16F, FontStyle.Bold),
                 ForeColor = TextColor,
                 Location = new Point(24, 15)
@@ -805,7 +807,7 @@ namespace DrawingCheckAssistant.Ui
                 {
                     BeginInvoke(new Action(() =>
                     {
-                        MessageBox.Show(this, ex.Message, "图纸发布检查助手", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        MessageBox.Show(this, ex.Message, ApplicationTitle, MessageBoxButtons.OK, MessageBoxIcon.Warning);
                         SetIdleState();
                     }));
                 }
