@@ -198,12 +198,6 @@ namespace DrawingCheckAssistant.Checks
 
         private void CheckIsometricView(DrawingContext context, ICollection<CheckResult> results)
         {
-            if (!context.IsometricOrientationKnown)
-            {
-                results.Add(Warning(CheckIds.IsometricViewRendered, "轴测图方向无法识别", "SOLIDWORKS 未返回可识别的视图方向，请人工确认轴测图。", "视图"));
-                return;
-            }
-
             if (!context.HasAnyIsometricView)
             {
                 results.Add(Warning(CheckIds.IsometricViewRendered, "缺少轴测图", "图纸中没有识别到轴测图。", "视图"));

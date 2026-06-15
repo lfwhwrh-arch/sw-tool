@@ -341,7 +341,7 @@ namespace DrawingCheckAssistant.SolidWorks
                     context.IsometricOrientationKnown = true;
                 }
 
-                if (orientation.IndexOf("iso", StringComparison.OrdinalIgnoreCase) >= 0 || orientation.IndexOf("等轴", StringComparison.OrdinalIgnoreCase) >= 0)
+                if (IsNamedIsometricOrientation(orientation) || LooksLikeUnnamedIsometricView(view, referencedModel))
                 {
                     context.HasAnyIsometricView = true;
                     int displayMode;
@@ -359,6 +359,69 @@ namespace DrawingCheckAssistant.SolidWorks
 
                 view = nextView;
             }
+        }
+
+        private static bool IsNamedIsometricOrientation(string orientation)
+        {
+            if (string.IsNullOrWhiteSpace(orientation))
+            {
+                return false;
+            }
+
+            return orientation.IndexOf("iso", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                   orientation.IndexOf("等轴", StringComparison.OrdinalIgnoreCase) >= 0;
+        }
+
+        private static bool LooksLikeUnnamedIsometricView(object view, string referencedModel)
+        {
+            if (view == null || string.IsNullOrWhiteSpace(referencedModel))
+            {
+                return false;
+            }
+
+            var viewName = string.Empty;
+            try
+            {
+                viewName = ComDispatch.StringProperty(view, "Name");
+            }
+            catch
+            {
+            }
+
+            if (!string.IsNullOrWhiteSpace(viewName))
+            {
+                var excludedKeywords = new[] { "剖面", "section", "detail", "详图", "投影", "projection", "辅助" };
+                if (excludedKeywords.Any(keyword => viewName.IndexOf(keyword, StringComparison.OrdinalIgnoreCase) >= 0))
+                {
+                    return false;
+                }
+            }
+
+            object[] displayDimensions;
+            if (TryGetObjectArray(view, "GetDisplayDimensions", out displayDimensions) &&
+                displayDimensions != null &&
+                displayDimensions.Length > 0)
+            {
+                return false;
+            }
+
+            double[] projectedExtentsMm;
+            if (!TryGetViewProjectedExtentsMm(view, out projectedExtentsMm) ||
+                projectedExtentsMm == null ||
+                projectedExtentsMm.Length < 2)
+            {
+                return false;
+            }
+
+            var maxExtent = projectedExtentsMm.Max();
+            var minExtent = projectedExtentsMm.Min();
+            if (minExtent <= 0.001)
+            {
+                return false;
+            }
+
+            var aspectRatio = maxExtent / minExtent;
+            return aspectRatio >= 1.1 && aspectRatio <= 2.2;
         }
 
         private object OpenReferencedModel(string path)

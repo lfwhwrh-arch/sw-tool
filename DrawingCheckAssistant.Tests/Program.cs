@@ -33,7 +33,9 @@ namespace DrawingCheckAssistant.Tests
             Run("DCA002 模型材质不能代替图纸材质", HiddenDrawingMaterialIsReported);
             Run("DCA003 模型重量不能代替图纸重量", HiddenDrawingWeightIsReported);
             Run("DCA004 缺少轴测图", MissingIsometricViewIsReported);
+            Run("DCA004 方向未知但轴测图存在", UnknownIsometricOrientationDoesNotWarn);
             Run("DCA004 显示模式未知", UnknownIsometricDisplayModeIsReported);
+            Run("DCA004 方向未知且未着色", UnknownOrientationUnshadedIsometricIsReported);
             Run("DCA005 技术要求缺失", MissingTechnicalRequirementsIsReported);
             Run("DCA006 表面处理不匹配", SurfaceTreatmentMismatchIsReported);
             Run("DCA006 防锈漆识别为喷漆", RustPreventivePaintIsRecognized);
@@ -214,10 +216,25 @@ namespace DrawingCheckAssistant.Tests
             AssertHas(RunChecks(context), CheckIds.IsometricViewRendered, Severity.Warning);
         }
 
+        private static void UnknownIsometricOrientationDoesNotWarn()
+        {
+            var context = CreateCompleteContext();
+            context.IsometricOrientationKnown = false;
+            AssertMissing(RunChecks(context), CheckIds.IsometricViewRendered);
+        }
+
         private static void UnknownIsometricDisplayModeIsReported()
         {
             var context = CreateCompleteContext();
             context.IsometricDisplayModeKnown = false;
+            context.HasRenderedIsometricView = false;
+            AssertHas(RunChecks(context), CheckIds.IsometricViewRendered, Severity.Warning);
+        }
+
+        private static void UnknownOrientationUnshadedIsometricIsReported()
+        {
+            var context = CreateCompleteContext();
+            context.IsometricOrientationKnown = false;
             context.HasRenderedIsometricView = false;
             AssertHas(RunChecks(context), CheckIds.IsometricViewRendered, Severity.Warning);
         }

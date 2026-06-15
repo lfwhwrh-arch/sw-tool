@@ -10,7 +10,7 @@ namespace DrawingCheckAssistant.Ui
 {
     public sealed class CheckResultsForm : Form
     {
-        public const string ApplicationTitle = "图纸发布检查助手 V1.0";
+        public const string ApplicationTitle = "图纸发布检查助手 V1.2";
 
         private static readonly Color PageBackground = Color.FromArgb(245, 247, 250);
         private static readonly Color SidebarBackground = Color.FromArgb(249, 250, 251);
